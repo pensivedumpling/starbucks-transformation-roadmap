@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us | Starbucks "Back to Starbucks" Transformation | ISM 6346 Group 8</title>
+<style>
+  :root{--ink:#1b1f1d;--ink-2:#56605b;--line:#d9ded9;--paper:#fbfaf7;--accent:#1f5c4a;--accent-soft:#e7f0ec;--crawl:#4a5a8c;--walk:#1f5c4a;--run:#8a4b1f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent)}
+  nav.site{display:flex;gap:22px;align-items:center;border-bottom:1px solid var(--line);padding:14px 28px;background:#fff;font-size:14px;flex-wrap:wrap}
+  nav.site strong{margin-right:auto;font-family:Georgia,"Iowan Old Style",serif;font-size:17px}
+  nav.site a{text-decoration:none;color:var(--ink-2)} nav.site a[aria-current]{color:var(--ink);font-weight:600;border-bottom:2px solid var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:36px 28px 64px}
+  .eyebrow{font-size:13px;color:var(--ink-2);letter-spacing:.04em}
+  h1{font-family:Georgia,"Iowan Old Style",serif;font-weight:600;font-size:40px;line-height:1.12;margin:8px 0 12px;max-width:860px}
+  h2{font-family:Georgia,"Iowan Old Style",serif;font-weight:600;font-size:24px;margin:48px 0 12px}
+  .lede{font-size:18px;color:var(--ink-2);max-width:780px;margin:0}
+  .pages{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+  .pages a{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:16px 18px;transition:transform .18s ease-out,box-shadow .18s ease-out}
+  .pages a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+  .pages a:active{transform:scale(.97)}
+  .pages b{display:block;font-size:17px;margin-bottom:4px}
+  .pages span{font-size:14px;color:var(--ink-2)}
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .person{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px}
+  .avatar{width:56px;height:56px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:18px;margin-bottom:10px}
+  .person h3{margin:0;font-size:17px}
+  .person .role{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:8px}
+  .person p{margin:0;font-size:14.5px}
+  .todo{background:#fff6dd;border:1px dashed #d9b44a;padding:2px 6px;border-radius:4px;font-size:13px}
+  .reader{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:18px 22px;font-size:17px;max-width:900px}
+  .benefits{display:grid;gap:12px;max-width:900px;padding:0;list-style:none}
+  .benefits li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+  .benefits li b{display:block}
+  .novelty{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 24px;font-size:16.5px;max-width:900px}
+  footer{margin-top:56px;font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:820px){.pages,.team{grid-template-columns:1fr} h1{font-size:30px}}
+  @media (prefers-reduced-motion:reduce){.pages a{transition:none}.pages a:hover,.pages a:active{transform:none}}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Site">
+  <strong>Group 8 · Starbucks Roadmap</strong>
+  <a href="index.html" aria-current="page">About Us</a>
+  <a href="roadmap.html">Roadmap</a>
+  <a href="raci.html">RACI</a>
+  <a href="dashboard.html">QBR Dashboard</a>
+</nav>
+<main class="wrap">
+  <div class="eyebrow">ISM 6346 · Digital Business Transformation · USF Muma College of Business · Week 6</div>
+  <h1>Three bets, one playbook, two survivors: Starbucks's "Back to Starbucks" transformation</h1>
+  <p class="lede">A Crawl / Walk / Run roadmap of eight real Starbucks initiatives, the governance that decides when a pilot becomes the whole fleet, and a one-page dashboard for the quarterly review.</p>
+
+  <div class="pages">
+    <a href="roadmap.html" style="--c:var(--crawl)"><b>Roadmap</b><span>Eight initiatives in three lanes, with labeled dependencies and the kill case.</span></a>
+    <a href="raci.html" style="--c:var(--walk)"><b>Governance RACI</b><span>Seven recurring decisions, one Accountable owner each, with real titles.</span></a>
+    <a href="dashboard.html" style="--c:var(--run)"><b>QBR Dashboard</b><span>Is the transformation on plan? Ten minutes, one page.</span></a>
+  </div>
+
+  <h2>The team</h2>
+  <div class="team">
+    <div class="person">
+      <div class="avatar" aria-hidden="true">WLT</div>
+      <h3>William Lucas Thomas</h3>
+      <div class="role">Roadmap Sequencer and Site Editor</div>
+      <p>Sales leader with more than ten years in B2B and enterprise sales leadership, now a graduate student in USF Muma's MS in AI in Business and Digital Transformation. Owned the case selection, the roadmap, the source log, and this site.</p>
+    </div>
+    <div class="person">
+      <div class="avatar" aria-hidden="true">CB</div>
+      <h3>Chathura Brahakmanage</h3>
+      <div class="role">Governance Designer</div>
+      <p>Senior AI/ML Engineer at UnitedHealth Group and a graduate student at USF Muma College of Business. Brought machine learning and data experience to the team's analysis and owned the governance RACI.</p>
+    </div>
+    <div class="person">
+      <div class="avatar" aria-hidden="true">MO</div>
+      <h3>Mofiyinfoluwa Omidiji</h3>
+      <div class="role">Dashboard Designer</div>
+      <p>Onboarding Operations Coordinator at Bolt On Technology and an M.S. in AI in Business student at USF Muma. Focuses on data analytics and process improvement, and owned the QBR dashboard.</p>
+    </div>
+  </div>
+
+  <h2>Who this is for</h2>
+  <div class="reader">The chief operating officer of a U.S. restaurant or coffee chain with a few hundred to a few thousand company-operated units, who has been asked to bring the board a two-year plan for store technology and service after several quarters of falling traffic.</div>
+
+  <h2>What it lets that reader do</h2>
+  <ul class="benefits">
+    <li><b>Know what a pilot must prove before it goes fleet-wide.</b> The <a href="roadmap.html">roadmap</a> puts a readiness signal on every Walk pilot and shows the lane where that signal was a business result (Green Apron Service) next to the lane where it wasn't (Automated Counting).</li>
+    <li><b>Decide now who can pull a tool that's already in every store.</b> <a href="raci.html">RACI row D6</a> assigns that call to the COO and pairs it with pre-agreed kill criteria, so retiring a tool doesn't need a fresh debate.</li>
+    <li><b>Spot technology that's installed but not adopted.</b> The <a href="dashboard.html">dashboard</a> separates deliverable from validation milestones; Green Dot Assist shows "At risk" even though it's live everywhere, because its adoption isn't measured.</li>
+    <li><b>Walk into the QBR with owners, not topics.</b> Every "Decision required" on the dashboard names its RACI row and Accountable executive.</li>
+  </ul>
+
+  <h2>What we added beyond the brief</h2>
+  <div class="novelty">We chose a case with a natural experiment inside it. In 2025 Starbucks took three bets through the same Crawl, Walk, Run path to fleet scale: two stayed, and one, Automated Counting, reached every North American company-operated store and was retired nine months later. Our roadmap puts the three in parallel lanes so the difference is visible. Green Apron Service's pilot gate was a business result, pilot stores beating the fleet by about 200 basis points, while Automated Counting's evidence was accuracy from controlled tests. Our Site Editor has led B2B sales teams for over ten years, where the same rule decides renewals: tools that get adopted survive and tools that only get installed churn. That is why the dashboard marks Green Dot Assist "At risk" while it is live everywhere. We also labeled every dependency as Starbucks-stated or team inference rather than presenting our reasoning as fact, and gave every RACI row an enforcement line, borrowed from our own branch-protection rule.</div>
+
+  <footer>ISM 6346 · USF Muma College of Business · Group 8. Sources are cited on each page. Built and reviewed through pull requests in our team repository.</footer>
+</main>
+</body>
+</html>
