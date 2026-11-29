@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBR Dashboard | Starbucks "Back to Starbucks" Transformation | ISM 6346 Group 8</title>
+<style>
+  :root{
+    --ink:#1b1f1d;--ink-2:#56605b;--ink-3:#7b847f;--line:#dfe3df;--paper:#f6f5f1;--card:#fff;--accent:#1f5c4a;
+    --crawl:#4a5a8c;--walk:#1f5c4a;--run:#8a4b1f;--out:#2a2f2c;
+    --good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;--meter:#257de0;--meter-bg:#e9edf2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent)}
+  nav.site{display:flex;gap:22px;align-items:center;border-bottom:1px solid var(--line);padding:12px 24px;background:#fff;font-size:14px;flex-wrap:wrap}
+  nav.site strong{margin-right:auto;font-family:Georgia,"Iowan Old Style",serif;font-size:17px}
+  nav.site a{text-decoration:none;color:var(--ink-2)} nav.site a[aria-current]{color:var(--ink);font-weight:600;border-bottom:2px solid var(--accent)}
+  .board{max-width:1400px;margin:0 auto;padding:16px 24px 8px}
+  /* header */
+  .head{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+  .head h1{margin:0;font-family:Georgia,"Iowan Old Style",serif;font-size:24px;font-weight:600;line-height:1.2}
+  .head .sub{color:var(--ink-2);font-size:13px;margin-top:2px}
+  .health{display:flex;gap:12px;align-items:center;border-left:1px solid var(--line);padding-left:16px;max-width:560px}
+  .light{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:12px;letter-spacing:.04em}
+  .light.g{background:var(--good)}
+  .health b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .health p{margin:2px 0 0;font-size:13px}
+  /* grid */
+  .grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:12px;margin-top:12px}
+  .phase{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+  .phase.c{--c:var(--crawl)} .phase.w{--c:var(--walk)} .phase.r{--c:var(--run)}
+  .phase-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .phase-h h2{margin:0;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+  .phase-h .st{font-size:12px;color:var(--ink-2)}
+  .inits{font-size:12px;color:var(--ink-2);margin-top:-4px}
+  .m{border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+  .m .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .m .name{font-weight:600;font-size:13px;line-height:1.3}
+  .m .kind{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:700}
+  .m .val{font-size:24px;font-weight:700;letter-spacing:-.01em;margin:4px 0 0;line-height:1.1}
+  .m .val small{font-size:12px;font-weight:500;color:var(--ink-2);letter-spacing:0}
+  .m .row{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink-2);margin-top:4px}
+  .m .note{font-size:11.5px;color:var(--ink-2);margin-top:4px}
+  .badge{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:10px;border:1px solid;white-space:nowrap}
+  .badge svg{width:12px;height:12px}
+  .badge.ok{color:#0b6b19;border-color:#9ad6a3;background:#effaf0}
+  .badge.risk{color:#7a5600;border-color:#f5d68a;background:#fff8e6}
+  .badge.off{color:#a32122;border-color:#f0aaaa;background:#fdeeee}
+  .meterw{margin-top:6px}
+  .meter{position:relative;height:8px;background:var(--meter-bg);border-radius:4px}
+  .meter .fill{position:absolute;left:0;top:0;bottom:0;background:var(--meter);border-radius:4px}
+  .meter .band{position:absolute;top:-3px;bottom:-3px;border:2px solid var(--ink);border-radius:3px;background:transparent}
+  .meter .tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+  .meter-lab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-3);margin-top:3px}
+  .event{border:1px dashed #e8b4b4;background:#fff7f7;border-radius:8px;padding:8px 11px;font-size:12px}
+  /* bottom */
+  .bottom{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:12px}
+  .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .box h2{margin:0 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  .outs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  ol.dec{margin:0;padding-left:20px;font-size:13px} ol.dec li{margin-bottom:7px}
+  ol.dec .own{display:inline-block;font-size:11px;font-weight:700;background:#e7f0ec;color:var(--accent);padding:1px 7px;border-radius:9px;margin-left:4px}
+  .foot{max-width:1400px;margin:0 auto;padding:6px 24px 18px;font-size:11.5px;color:var(--ink-2)}
+  /* below the fold */
+  .notes{max-width:1100px;margin:28px auto 60px;padding:0 24px;font-size:14.5px;line-height:1.55}
+  .notes h2{font-family:Georgia,"Iowan Old Style",serif;font-weight:600;font-size:22px;margin:28px 0 8px}
+  .notes table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);font-size:13.5px}
+  .notes th,.notes td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  .notes th{background:#f2f4f1;font-size:12px;color:var(--ink-2)}
+  ol.sources{font-size:12.5px;color:var(--ink-2);padding-left:0;list-style:none}
+  @media (max-width:1100px){.grid,.bottom,.outs{grid-template-columns:1fr} .head{grid-template-columns:1fr} .health{border-left:0;padding-left:0}}
+  @media print{
+    @page{size:landscape;margin:8mm}
+    nav.site,.notes{display:none}
+    body{background:#fff;font-size:12px}
+    .board{padding:0;max-width:none}
+    .m .val{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Site">
+  <strong>Group 8 · Starbucks Roadmap</strong>
+  <a href="index.html">About Us</a>
+  <a href="roadmap.html">Roadmap</a>
+  <a href="raci.html">RACI</a>
+  <a href="dashboard.html" aria-current="page">QBR Dashboard</a>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 8.2l2.3 2.3 4.7-4.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-risk" viewBox="0 0 16 16"><path d="M8 1.8l6.6 12H1.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 6.2v3.6M8 11.6v.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-off" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.3 5.3l5.4 5.4M10.7 5.3l-5.4 5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<main class="board" aria-label="Quarterly business review dashboard">
+  <section class="head">
+    <div>
+      <h1>"Back to Starbucks" transformation · Quarterly Business Review</h1>
+      <div class="sub">Q1 FY2027 review of Q4 FY2026 (quarter ended Sept 27, 2026) · Prepared for the Executive Leadership Team · Every value is the latest public figure, dated on its tile</div>
+    </div>
+    <div class="health" role="status">
+      <div class="light g" aria-hidden="true">GREEN</div>
+      <div><b>Overall health: Green, one watch item</b>
+        <p>U.S. comps (+7.7%) beat the FY2028 floor of 3% and margin sits at the top of FY2027 guidance. Watch item: AI tools that are live in every store but have no public adoption measure, after Automated Counting was retired.</p></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <!-- CRAWL -->
+    <div class="phase c">
+      <div class="phase-h"><h2>Crawl · Foundations</h2><span class="st">Complete · running in production</span></div>
+      <div class="inits">C1 SmartQ order-sequencing algorithm · C2 Deep Brew AI platform on Microsoft Azure</div>
+      <div class="m">
+        <div class="top"><div><div class="kind">Leading · C1 SmartQ</div><div class="name">Mobile order and pay time vs. 12-minute target</div></div>
+          <span class="badge ok"><svg><use href="#i-ok"/></svg>On track</span></div>
+        <div class="val">At target <small>average</small></div>
+        <div class="row"><span>Target: 12 min (Starbucks)</span><span>As of Q3 FY26 · [S16]</span></div>
+      </div>
+      <div class="m">
+        <div class="top"><div><div class="kind">Leading · C2 Deep Brew personalization</div><div class="name">Starbucks Rewards 90-day active members</div></div>
+          <span class="badge ok"><svg><use href="#i-ok"/></svg>On track</span></div>
+        <div class="val">36.0M <small>record</small></div>
+        <div class="row"><span>Target: grow every quarter (team)</span><span>Q4 FY26 · Q3 was 35.8M · [S17] [S31]</span></div>
+      </div>
+    </div>
+
+    <!-- WALK -->
+    <div class="phase w">
+      <div class="phase-h"><h2>Walk · Pilot gates</h2><span class="st">All three pilots graduated</span></div>
+      <div class="inits">W1 Green Apron Service pilot · W2 Green Dot Assist pilot · W3 Automated Counting pilot</div>
+      <div class="m">
+        <div class="top"><div><div class="kind">Leading · validation · W1</div><div class="name">Green Apron pilot stores' comp lead over the fleet</div></div>
+          <span class="badge ok"><svg><use href="#i-ok"/></svg>Gate met</span></div>
+        <div class="val">~+200 bps <small>650 pilot stores</small></div>
+        <div class="row"><span>Gate: above 0 bps (team)</span><span>Last reported Q1 FY26 · [S2]</span></div>
+      </div>
+      <div class="m">
+        <div class="top"><div><div class="kind">Leading · validation · W2 → R2</div><div class="name">Green Dot Assist weekly active baristas</div></div>
+          <span class="badge risk"><svg><use href="#i-risk"/></svg>At risk</span></div>
+        <div class="val">Not disclosed</div>
+        <div class="row"><span>Target: 70% of baristas weekly (team)</span><span>Deployed to all N.A. stores Nov 2025 · [S2]</span></div>
+        <div class="note">Deliverable milestone met, validation milestone unmeasured. The same gap the Automated Counting case exposed.</div>
+      </div>
+    </div>
+
+    <!-- RUN -->
+    <div class="phase r">
+      <div class="phase-h"><h2>Run · Fleet scale</h2><span class="st">R1, R2 live · R3 retired</span></div>
+      <div class="inits">R1 Green Apron Service national rollout · R2 Green Dot Assist North America rollout · R3 Automated Counting North America rollout</div>
+      <div class="m">
+        <div class="top"><div><div class="kind">Leading · R1</div><div class="name">Café and drive-thru service time vs. 4-minute target</div></div>
+          <span class="badge ok"><svg><use href="#i-ok"/></svg>On track</span></div>
+        <div class="val">At target <small>average, peak included</small></div>
+        <div class="row"><span>Target: 4 min (Starbucks)</span><span>As of Q3 FY26 · [S16]</span></div>
+        <div class="note">Averages meet target; CEO said in January that not every transaction is under four minutes yet [S2].</div>
+      </div>
+      <div class="m">
+        <div class="top"><div><div class="kind">Change health · R1 org change</div><div class="name">Hourly partner turnover vs. industry average</div></div>
+          <span class="badge ok"><svg><use href="#i-ok"/></svg>On track</span></div>
+        <div class="val">&lt; ½ <small>of industry average</small></div>
+        <div class="row"><span>Target: stay below half (team)</span><span>Aug 2026 · 95% get the hours they want · [S15]</span></div>
+      </div>
+      <div class="event"><span class="badge off" style="margin-right:6px"><svg><use href="#i-off"/></svg>Retired</span><strong>R3 Automated Counting</strong> was retired May 18, 2026 after field miscounts. Counts are manual again [S8]. Its replacement measure is decision 1 below.</div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="box">
+      <h2>Outcomes · lagging indicators</h2>
+      <div class="outs">
+        <div class="m">
+          <div class="top"><div><div class="kind">Lagging · R1, R2</div><div class="name">U.S. comparable coffeehouse sales</div></div>
+            <span class="badge ok"><svg><use href="#i-ok"/></svg>On track</span></div>
+          <div class="val">+7.7% <small>transactions +2.4%, ticket +5.2%</small></div>
+          <div class="meterw" role="img" aria-label="U.S. comparable sales 7.7 percent against a 3 percent floor, scale 0 to 10 percent">
+            <div class="meter"><div class="fill" style="width:77%"></div><div class="tick" style="left:30%"></div></div>
+            <div class="meter-lab"><span>0%</span><span>Floor 3% (FY2028 framework)</span><span>10%</span></div>
+          </div>
+          <div class="row"><span>Target: 3% or more [S5]</span><span>Q4 FY26 · [S4]</span></div>
+        </div>
+        <div class="m">
+          <div class="top"><div><div class="kind">Lagging · all initiatives</div><div class="name">Non-GAAP consolidated operating margin</div></div>
+            <span class="badge ok"><svg><use href="#i-ok"/></svg>On track</span></div>
+          <div class="val">14.0% <small>N.A. segment 12.3%, up from 4.5%</small></div>
+          <div class="meterw" role="img" aria-label="Operating margin 14.0 percent against FY2027 guidance of 13.5 to 14.0 percent, scale 10 to 16 percent">
+            <div class="meter"><div class="fill" style="width:66.7%"></div><div class="band" style="left:58.3%;width:8.4%"></div></div>
+            <div class="meter-lab"><span>10%</span><span>FY27 guidance 13.5 to 14.0%</span><span>16%</span></div>
+          </div>
+          <div class="row"><span>Target: FY27 guidance [S4]</span><span>Q4 FY26 · [S4]</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="box">
+      <h2>Decisions required this quarter</h2>
+      <ol class="dec">
+        <li><strong>Name the replacement measure and data steward for product availability</strong> now that Automated Counting is retired. <span class="own">RACI D3 · A: CTO</span></li>
+        <li><strong>Set the readiness gate for Green Dot Assist's next features</strong> (automated tech alerts and schedule adjustments [S26]) before they scale. <span class="own">RACI D4 · A: COO</span></li>
+        <li><strong>Fix FY2027's labor-hours budget</strong> as the labor model is refined [S2], against 13.5 to 14.0% margin guidance. <span class="own">RACI D1 · A: CFO</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<div class="foot">Status uses an icon and a label as well as color. "Team" targets are the group's proposals where Starbucks has not published one. Sources and design notes are below the fold. ISM 6346 · Group 8 · Dashboard Designer: Mofiyinfoluwa Omidiji (Member C) · Drafted by William Lucas Thomas for Mofiyinfoluwa Omidiji, review pending</div>
+
+<section class="notes">
+  <h2>Design notes</h2>
+  <table>
+    <thead><tr><th>Choice</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Phase columns (Crawl, Walk, Run) instead of a metric list</td><td>Leadership reads the transformation the way the <a href="roadmap.html">roadmap</a> is built. Each phase shows its status and two metrics, so a stalled phase is visible without reading every number.</td></tr>
+      <tr><td>Health light with a one-sentence reason</td><td>The first ten seconds answer "ahead, on, or behind plan, and why." The watch item is named in the sentence, not buried in a tile.</td></tr>
+      <tr><td>Stat tiles, not trend charts</td><td>Most metrics have one or two public data points. A line chart of two points would suggest a trend that the data can't show.</td></tr>
+      <tr><td>Bullet meters on the two lagging metrics only</td><td>Those are the two where a numeric target exists (the FY2028 comp floor and FY2027 margin guidance), so the distance to target is worth drawing.</td></tr>
+      <tr><td>A validation tile marked "Not disclosed" instead of a guessed number</td><td>Green Dot Assist is deployed everywhere but its adoption isn't public. Showing the gap as At risk is the dashboard's main point: a deliverable milestone is not a validation milestone.</td></tr>
+      <tr><td>A retired-initiative event in the Run column</td><td>Killing Automated Counting was a governance success, not a hidden failure. It stays visible so its replacement measure gets an owner.</td></tr>
+      <tr><td>"As of" date and source on every tile</td><td>Public figures arrive on different schedules. Dating each tile keeps a January number from being read as current.</td></tr>
+      <tr><td>Status = icon + label + color (good, warning, critical)</td><td>Readable in grayscale print and for color-blind readers.</td></tr>
+      <tr><td>Decisions come from the <a href="raci.html">RACI</a></td><td>Each decision names its RACI row and Accountable owner, so the meeting ends with owners, not a discussion.</td></tr>
+    </tbody>
+  </table>
+  <h2>Metric map</h2>
+  <table>
+    <thead><tr><th>Metric</th><th>Type</th><th>Initiative</th><th>Milestone type</th></tr></thead>
+    <tbody>
+      <tr><td>Mobile order and pay time vs. 12 min</td><td>Leading</td><td>C1 SmartQ</td><td>Validation</td></tr>
+      <tr><td>Rewards 90-day active members</td><td>Leading</td><td>C2 Deep Brew (personalization)</td><td>Validation</td></tr>
+      <tr><td>Pilot stores' comp lead over fleet</td><td>Leading</td><td>W1 Green Apron pilot</td><td>Validation (gate)</td></tr>
+      <tr><td>Green Dot Assist weekly active baristas</td><td>Leading</td><td>W2 → R2 Green Dot Assist</td><td>Validation (unmeasured)</td></tr>
+      <tr><td>Café and drive-thru time vs. 4 min</td><td>Leading</td><td>R1 Green Apron national</td><td>Validation</td></tr>
+      <tr><td>Hourly partner turnover vs. industry</td><td>Leading, change health</td><td>R1 org change</td><td>Validation</td></tr>
+      <tr><td>U.S. comparable sales</td><td>Lagging</td><td>R1, R2</td><td>Outcome</td></tr>
+      <tr><td>Non-GAAP operating margin</td><td>Lagging</td><td>All</td><td>Outcome</td></tr>
+    </tbody>
+  </table>
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li>[S2] Starbucks, Q1 FY2026 earnings call, corrected transcript, Jan 28, 2026. <a href="https://s203.q4cdn.com/326826266/files/doc_financials/2026/q1/SBUX-1Q26-CORRECTED-TRANSCRIPT.pdf">PDF</a></li>
+    <li>[S4] Starbucks, Q4 and full fiscal 2026 results, Form 8-K Ex. 99.1, Oct 29, 2026 (U.S. comps +7.7%, transactions +2.4%, ticket +5.2%; non-GAAP operating margin 14.0%; N.A. margin 12.3% vs 4.5%; FY27 guidance 13.5 to 14.0%). <a href="https://www.sec.gov/Archives/edgar/data/0000829224/000082922426000154/sbux-09272026xearningsrele.htm">SEC</a></li>
+    <li>[S5] Starbucks, 2026 Investor Day: FY2028 framework, 3% or greater global and U.S. comparable sales growth. <a href="https://www.barchart.com/story/news/37301478/starbucks-is-back-turning-momentum-into-long-term-sustainable-growth">Link</a></li>
+    <li>[S8] Reuters, "Starbucks scraps AI inventory tool across North America," May 21, 2026. <a href="https://streetinsider.com/Reuters/Exclusive-Starbucks+scraps+AI+inventory+tool+across+North+America/26534698.html">Link</a></li>
+    <li>[S15] Starbucks, "Results after a year of Green Apron Service," Aug 11, 2026. <a href="https://about.starbucks.com/?p=289165">Link</a></li>
+    <li>[S16] Customer Experience Dive, Q3 FY2026 earnings call coverage, July 2026. <a href="https://customerexperiencedive.com/news/starbucks-experience-refinements-turning-engagement-into-rituals/826614">Link</a></li>
+    <li>[S17] Longbridge, summary of Starbucks Q4 FY2026 earnings call (record 36 million 90-day active Rewards members). Secondary; confirm against the call transcript when posted. <a href="https://longbridge.com/en/news/303644673">Link</a></li>
+    <li>[S26] Inside Retail, Green Dot Assist "will soon automate tech alerts and staff scheduling adjustments," June 2025. <a href="https://insideretail.com.au/sectors/starbucks-pilots-green-dot-ai-virtual-assistant-tool-202506">Link</a></li>
+    <li>[S31] Restaurant Dive, Q3 FY2026 earnings call coverage (Rewards 35.8M), July 2026. <a href="https://www.restaurantdive.com/news/starbucks-experience-refinements-turning-engagement-into-rituals/826655/">Link</a></li>
+  </ol>
+</section>
+</body>
+</html>
