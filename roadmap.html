@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap | Starbucks "Back to Starbucks" Transformation | ISM 6346 Group 8</title>
+<style>
+  :root{
+    --ink:#1b1f1d; --ink-2:#56605b; --line:#d9ded9; --paper:#fbfaf7; --card:#ffffff;
+    --accent:#1f5c4a; --accent-soft:#e7f0ec;
+    --crawl:#4a5a8c; --walk:#1f5c4a; --run:#8a4b1f;
+    --good:#0aac23; --warn:#fbb315; --crit:#dc3c3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:1240px;margin:0 auto;padding:28px 28px 64px}
+  nav.site{display:flex;gap:22px;align-items:center;border-bottom:1px solid var(--line);padding:14px 28px;background:#fff;font-size:14px;flex-wrap:wrap}
+  nav.site strong{margin-right:auto;font-family:Georgia,"Iowan Old Style",serif;font-size:17px}
+  nav.site a{text-decoration:none;color:var(--ink-2)} nav.site a[aria-current]{color:var(--ink);font-weight:600;border-bottom:2px solid var(--accent)}
+  h1{font-family:Georgia,"Iowan Old Style",serif;font-weight:600;font-size:34px;line-height:1.15;margin:18px 0 6px}
+  h2{font-family:Georgia,"Iowan Old Style",serif;font-weight:600;font-size:23px;margin:44px 0 10px}
+  .lede{color:var(--ink-2);max-width:820px;margin:0 0 6px}
+  .meta{font-size:13px;color:var(--ink-2)}
+  /* swimlane */
+  .lanes{display:grid;grid-template-columns:170px repeat(3,1fr);gap:0;border:1px solid var(--line);background:#fff;border-radius:8px;overflow:hidden;margin-top:18px}
+  .lanes .hdr{padding:12px 14px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+  .lanes .hdr.c{color:var(--crawl)} .lanes .hdr.w{color:var(--walk)} .lanes .hdr.r{color:var(--run)}
+  .lanes .hdr span{display:block;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-2);font-size:12px}
+  .lane-name{padding:14px;font-size:13px;font-weight:600;color:var(--ink-2);border-top:1px solid var(--line);background:#f6f7f5}
+  .cell{padding:12px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .card{border:1px solid var(--line);border-left:4px solid var(--c,#999);border-radius:6px;padding:10px 12px;background:#fff;height:100%}
+  .card.c{--c:var(--crawl)} .card.w{--c:var(--walk)} .card.r{--c:var(--run)}
+  .card .id{font:700 11px/1 ui-monospace,Menlo,monospace;color:var(--c)}
+  .card h3{margin:4px 0 4px;font-size:15px;line-height:1.3}
+  .card .q{font-size:12px;color:var(--ink-2);margin-bottom:6px}
+  .card p{margin:4px 0;font-size:13px;line-height:1.45}
+  .card .k{font-weight:600}
+  .card.retired{background:repeating-linear-gradient(135deg,#fff,#fff 8px,#fbf1f1 8px,#fbf1f1 16px)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;margin-top:6px}
+  .tag.ok{background:#e6f6e8;color:#0b6b19} .tag.stop{background:#fbe7e7;color:#a32122}
+  .span2{grid-row:span 2}
+  .src{font-size:11px;color:var(--ink-2)}
+  /* deps */
+  table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#f2f4f1;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+  .arrow{font-family:ui-monospace,Menlo,monospace;white-space:nowrap;font-size:13px}
+  .basis{font-size:12px;font-weight:600;padding:2px 7px;border-radius:10px;white-space:nowrap}
+  .basis.s{background:var(--accent-soft);color:var(--accent)} .basis.i{background:#fff4d9;color:#7a5600}
+  .rationale{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .rationale div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:6px;padding:14px 16px;font-size:14.5px}
+  .rationale h3{margin:0 0 6px;font-size:16px;color:var(--c)}
+  .callout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--crit);padding:14px 18px;border-radius:6px;max-width:980px}
+  .gap{background:#fffaf0;border:1px solid #f1dfb5;padding:12px 16px;border-radius:6px;font-size:14px}
+  ol.sources{font-size:13px;color:var(--ink-2);padding-left:0;list-style:none} ol.sources li{margin-bottom:4px}
+  footer{margin-top:48px;font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:900px){
+    .lanes{grid-template-columns:1fr}
+    .lanes .hdr,.lane-name{display:none}
+    .cell{border-left:0}
+    .span2{grid-row:auto}
+    .rationale{grid-template-columns:1fr}
+  }
+  @media print{nav.site{display:none} .wrap{padding:0;max-width:none} body{background:#fff} .lanes,.rationale,.callout,.gap,tr,.card{break-inside:avoid} h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Site">
+  <strong>Group 8 · Starbucks Roadmap</strong>
+  <a href="index.html">About Us</a>
+  <a href="roadmap.html" aria-current="page">Roadmap</a>
+  <a href="raci.html">RACI</a>
+  <a href="dashboard.html">QBR Dashboard</a>
+</nav>
+<main class="wrap">
+  <p class="meta">ISM 6346 · Week 6 Group Activity · Deliverable 1 · Roadmap Sequencer: William Lucas Thomas</p>
+  <h1>Starbucks "Back to Starbucks": a Crawl / Walk / Run roadmap</h1>
+  <p class="lede">Eight real Starbucks initiatives from fiscal 2019 to fiscal 2026, sorted by dependency rather than by theme. Three lanes show three bets that each went foundation, then pilot, then fleet. Two lanes worked. One (Automated Counting) scaled to every North American company-operated coffeehouse and was retired nine months later.</p>
+  <p class="meta">Fiscal quarters are Starbucks's (the fiscal year ends in late September or early October). Bracketed codes such as [S1] point to the source log at the bottom. Definitions follow the course's Session B brief: Crawl builds capability, Walk deploys it in a limited context, Run scales it organization-wide.</p>
+
+  <div class="lanes" role="table" aria-label="Crawl Walk Run swimlane">
+    <div class="hdr" role="columnheader">Lane</div>
+    <div class="hdr c" role="columnheader">Crawl · Foundation<span>Capability no customer sees</span></div>
+    <div class="hdr w" role="columnheader">Walk · Deployment<span>Limited stores, measured</span></div>
+    <div class="hdr r" role="columnheader">Run · Scale<span>All company-operated North America</span></div>
+
+    <!-- Lane 1 -->
+    <div class="lane-name" role="rowheader">Service model<br><span style="font-weight:400">order flow and staffing</span></div>
+    <div class="cell"><div class="card c">
+      <div class="id">C1</div><h3>SmartQ order-sequencing algorithm</h3>
+      <div class="q">FY25 · tested in pilot stores before the Aug 2025 rollout</div>
+      <p><span class="k">Creates:</span> an algorithm that sequences café, mobile, drive-thru and delivery orders so no channel starves another. Mobile is about 30% of the business [S22].</p>
+      <p class="src">[S1] [S5] [S13] [S25]</p>
+    </div></div>
+    <div class="cell"><div class="card w">
+      <div class="id">W1</div><h3>Green Apron Service pilot</h3>
+      <div class="q">FY25 Q3 to Q4 · 650 initial pilot stores; about 1,500 by July 2025</div>
+      <p><span class="k">Depends on:</span> C1.</p>
+      <p><span class="k">Scope:</span> a new staffing and service standard (bigger rosters, a dedicated drive-thru barista, a four-minute target) tested in a subset of U.S. company-operated stores [S13] [S14].</p>
+      <p><span class="k">Readiness signal:</span> pilot stores beat the fleet on comps. Reported: about 200 basis points [S2]; three quarters of peak café orders done in four minutes or less [S13].</p>
+      <span class="tag ok">Graduated to Run</span>
+    </div></div>
+    <div class="cell"><div class="card r">
+      <div class="id">R1</div><h3>Green Apron Service national rollout</h3>
+      <div class="q">FY25 Q4 (mid-August 2025) · ongoing</div>
+      <p><span class="k">Scales:</span> W1.</p>
+      <p><span class="k">Scope:</span> all U.S. company-operated coffeehouses, then North America (more than 11,000 stores) [S1] [S13].</p>
+      <p><span class="k">Org change required:</span> more than $500M in added labor hours and larger rosters [S3] [S1]; partners scheduled to the hours they want [S15].</p>
+      <span class="tag ok">Live · targets met in Q3 FY26 [S16]</span>
+    </div></div>
+
+    <!-- Lane 2 -->
+    <div class="lane-name" role="rowheader">Partner AI<br><span style="font-weight:400">help for baristas</span></div>
+    <div class="cell span2"><div class="card c">
+      <div class="id">C2</div><h3>Deep Brew AI platform on Microsoft Azure</h3>
+      <div class="q">FY19 · inherited foundation, predates this roadmap</div>
+      <p><span class="k">Creates:</span> Starbucks's in-house AI program. In 2019 Starbucks said Deep Brew would "free up partners," drive in-store inventory management, and power personalization [S11]. Starbucks's app recommendation engine is built and hosted on Microsoft Azure [S12].</p>
+      <p><span class="k">Why it's here:</span> both later AI tools sit in the problem areas Starbucks assigned Deep Brew. See the inference flags below.</p>
+      <p class="src">[S11] [S12]</p>
+    </div></div>
+    <div class="cell"><div class="card w">
+      <div class="id">W2</div><h3>Green Dot Assist pilot</h3>
+      <div class="q">FY25 Q3 (June 2025) · 35 coffeehouses</div>
+      <p><span class="k">Depends on:</span> C2 (Azure AI stack) and W1 (the standards it answers questions about).</p>
+      <p><span class="k">Scope:</span> a generative AI assistant on in-store iPads, built on Microsoft Azure's OpenAI platform, answering recipe, troubleshooting, standards and shift questions [S6] [S7].</p>
+      <p><span class="k">Readiness signal:</span> not published by Starbucks. Our proposed gate: weekly active use by baristas and share of questions answered without escalation.</p>
+      <span class="tag ok">Graduated to Run</span>
+    </div></div>
+    <div class="cell"><div class="card r">
+      <div class="id">R2</div><h3>Green Dot Assist North America rollout</h3>
+      <div class="q">FY26 Q1 (November 2025)</div>
+      <p><span class="k">Scales:</span> W2.</p>
+      <p><span class="k">Scope:</span> "fully scaled ... across our North American coffeehouses this past November" [S2].</p>
+      <p><span class="k">Org change required:</span> baristas and shift leads working from iPads instead of manuals [S6]; the tool was shown to about 14,000 coffeehouse leaders before rollout [S27].</p>
+      <span class="tag ok">Live · adoption not disclosed</span>
+    </div></div>
+
+    <!-- Lane 3 -->
+    <div class="lane-name" role="rowheader">Inventory AI<br><span style="font-weight:400">stock visibility</span></div>
+    <div class="cell"><div class="card w">
+      <div class="id">W3</div><h3>Automated Counting pilot</h3>
+      <div class="q">Before FY25 Q4 · tested before Niccol arrived; live in "thousands" of stores by Sept 2025</div>
+      <p><span class="k">Depends on:</span> C2 (Deep Brew's stated inventory goal).</p>
+      <p><span class="k">Scope:</span> NomadGo computer vision on handheld tablets counting milk, syrups and other beverage components [S9] [S24].</p>
+      <p><span class="k">Readiness signal needed:</span> count accuracy in real stockrooms, not controlled tests. NomadGo cited 99% accuracy, a figure from controlled tests [S28] [S29].</p>
+      <span class="tag stop">Scaled before the signal held</span>
+    </div></div>
+    <div class="cell"><div class="card r retired">
+      <div class="id">R3</div><h3>Automated Counting North America rollout</h3>
+      <div class="q">FY25 Q4 (end of Sept 2025) · retired FY26 Q3 (May 18, 2026)</div>
+      <p><span class="k">Scales:</span> W3.</p>
+      <p><span class="k">Scope:</span> all 11,000+ North American company-operated coffeehouses [S9].</p>
+      <p><span class="k">Org change required:</span> stores had to rearrange back-of-house storage for the scanner [S10]. Miscounts (for example, confusing similar milks) were reported in February 2026, and an internal memo retired the tool in May [S8].</p>
+      <span class="tag stop">Retired · kill case</span>
+    </div></div>
+  </div>
+
+  <h2>Dependency annotations</h2>
+  <table>
+    <thead><tr><th>From → To</th><th>What it enables</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td class="arrow">C1 → W1</td><td>Enables pilot stores to hit a four-minute café target without delaying mobile orders, by sequencing café, mobile, drive-thru and delivery in one queue.</td><td><span class="basis s">Starbucks stated</span> [S1] [S5]</td></tr>
+      <tr><td class="arrow">W1 → R1</td><td>Enables a fleet-wide labor commitment: the pilot's comp gap and service times were the evidence for adding over $500M in labor hours.</td><td><span class="basis s">Starbucks stated</span> [S2] [S3]</td></tr>
+      <tr><td class="arrow">C2 → W2</td><td>Enables in-store generative AI on Starbucks's Microsoft Azure stack. Sources confirm Green Dot Assist runs on Azure OpenAI; they do not say it reuses Deep Brew components.</td><td><span class="basis i">Team inference</span> [S7] [S12]</td></tr>
+      <tr><td class="arrow">W1 → W2</td><td>Enables the assistant's content: Starbucks built it "to support green apron partners," answering questions on standards, coaching and shift planning that the Green Apron standard defines.</td><td><span class="basis s">Starbucks stated</span> [S6]</td></tr>
+      <tr><td class="arrow">W2 → R2</td><td>Enables North America rollout once the 35-store pilot ran. Pilot results were not published.</td><td><span class="basis s">Starbucks stated</span> [S2] [S6]</td></tr>
+      <tr><td class="arrow">C2 → W3</td><td>Enables in-store inventory visibility, the goal Starbucks set for Deep Brew in 2019. Sources do not say NomadGo integrates with Deep Brew.</td><td><span class="basis i">Team inference</span> [S11] [S9]</td></tr>
+      <tr><td class="arrow">W3 → R3</td><td>Enables fleet-wide counting. The field accuracy gate was not demonstrably met before scale; miscounts surfaced after full rollout.</td><td><span class="basis s">Reported</span> [S8] [S9]</td></tr>
+    </tbody>
+  </table>
+  <p class="meta"><strong>Removal test.</strong> Remove C1 and W1 loses its stated reason to exist: a staffing standard alone can't meet four minutes while mobile is about 30% of orders. Remove C2 and both AI pilots lose the platform and mandate they sit on (an inference we flag above, not a sourced fact).</p>
+
+  <h2>Phase rationale</h2>
+  <div class="rationale">
+    <div style="--c:var(--crawl)"><h3>Why Crawl comes first</h3>Both Crawl items build capability no customer sees. SmartQ decides which order gets made next across café, mobile, drive-thru and delivery. Without it, a staffing standard alone can't hit four minutes when mobile is about 30% of the business. Deep Brew is the inherited AI platform Starbucks said in 2019 would free up partners and manage in-store inventory. Neither depends on the other, so they can run in parallel, and each is the named precondition for a Walk pilot. Skip them and every pilot starts by rebuilding plumbing.</div>
+    <div style="--c:var(--walk)"><h3>Why Walk precedes Run</h3>Each Walk initiative tests one Crawl capability in a bounded set of stores before Starbucks commits national labor or hardware. Green Apron Service started in 650 pilot stores and Green Dot Assist in 35. Automated Counting ran in a subset before the full fleet. Pilots must come first because the Run decisions are expensive and hard to reverse: more than $500 million in labor hours, iPads in every barista's workflow, rearranged stockrooms. A pilot earns scale only when its readiness signal holds in ordinary stores, not just in controlled tests.</div>
+    <div style="--c:var(--run)"><h3>Why Run comes last</h3>Run takes a validated pilot to every company-operated coffeehouse in North America, and each needed an organizational change, not just a deployment. Green Apron Service needed bigger rosters and new scheduling. Green Dot Assist needed leaders and baristas to work from iPads instead of manuals. Automated Counting needed stores to rearrange back-of-house storage, and it was retired in May 2026. Run comes last because scale multiplies whatever the pilot missed: a 35-store error is a lesson, while an 11,000-store error is a reversal every store absorbs.</div>
+  </div>
+
+  <h2>What the kill case teaches</h2>
+  <div class="callout">
+    <p style="margin-top:0"><strong>Automated Counting (W3 → R3)</strong> reached every North American company-operated coffeehouse by the end of September 2025 [S9]. Reuters reported miscounts in February 2026, and an internal memo dated May 18, 2026 said: "Starting today, Automated Counting will be retired" [S8]. Starbucks deleted its September 2025 blog post about the tool [S28].</p>
+    <p style="margin-bottom:0">Read against this roadmap, the gap is the Walk gate. The readiness signal that mattered (accuracy in cramped, real stockrooms) was not the one that was demonstrated (99% in controlled tests), and the org change it required (rearranged storage) showed up only at scale. Green Apron Service is the counter-example: its pilot gate was a business result (comp outperformance), and it scaled.</p>
+  </div>
+
+  <h2>Gaps in the public record</h2>
+  <div class="gap">
+    <ul style="margin:0;padding-left:20px">
+      <li>Starbucks has not published Green Dot Assist pilot or adoption results, so W2's readiness signal is our proposal, not a reported metric.</li>
+      <li>No source ties Green Dot Assist or Automated Counting to Deep Brew's internals. Those two dependencies are team inferences, labeled above.</li>
+      <li>SmartQ's exact test dates aren't public. Sources place its testing alongside the Green Apron pilot and its full use with the August 2025 rollout.</li>
+      <li>Automated Counting's pre-2024 test results were not published; we know only that it was "in testing in the years before Niccol inherited it" [S24].</li>
+      <li>Context, not on the roadmap: Starbucks Odyssey, a Web3 loyalty beta announced in 2022, was sunset on March 31, 2024 [S23]. It is an earlier pilot that was stopped before scale.</li>
+    </ul>
+  </div>
+
+  <h2>Source log</h2>
+  <ol class="sources">
+    <li id="S1">[S1] Starbucks, Q4 FY2025 earnings call, corrected transcript, Oct 29, 2025 (Green Apron "middle of August," 650 pilots, 80% of stores at 4 min since SmartQ, staffing). <a href="https://s203.q4cdn.com/326826266/files/doc_financials/2025/q4/SBUX-Q4-2025-Earnings-Call-Corrected-Updated.pdf">PDF</a></li>
+    <li id="S2">[S2] Starbucks, Q1 FY2026 earnings call, corrected transcript, Jan 28, 2026 (650 pilot stores outperform by ~200 bps; Green Dot Assist fully scaled in November). <a href="https://s203.q4cdn.com/326826266/files/doc_financials/2026/q1/SBUX-1Q26-CORRECTED-TRANSCRIPT.pdf">PDF</a></li>
+    <li id="S3">[S3] Starbucks, Q3 FY2025 earnings call transcript, July 2025, via The Motley Fool (mid-August rollout; over $500M in added labor hours). <a href="https://www.fool.com/earnings/call-transcripts/2025/08/05/starbucks-sbux-q3-2025-earnings-call-transcript">Link</a></li>
+    <li id="S4">[S4] Starbucks, Q4 and full fiscal 2026 results, Form 8-K Exhibit 99.1, Oct 29, 2026. <a href="https://www.sec.gov/Archives/edgar/data/0000829224/000082922426000154/sbux-09272026xearningsrele.htm">SEC</a></li>
+    <li id="S5">[S5] Starbucks, 2026 Investor Day release, Jan 29, 2026 (Green Apron standard introduced July 2025; Smart Queue sequencing; FY2028 framework). <a href="https://investor.starbucks.com/news/financial-releases/news-details/2026/Starbucks-Is-Back-Turning-Momentum-Into-Long-Term-Sustainable-Growth/default.aspx">Link</a></li>
+    <li id="S6">[S6] Deb Hall Lefevre (then EVP and CTO), "Meet Green Dot Assist," Starbucks, June 10, 2025. <a href="https://about.starbucks.com/press/2025/meet-green-dot-assist-starbucks-generative-ai-powered-coffeehouse-companion/">Link</a></li>
+    <li id="S7">[S7] CNBC, "Starbucks to roll out Microsoft Azure OpenAI assistant for baristas," June 2025. <a href="https://www.nbcwashington.com/news/business/money-report/starbucks-to-roll-out-microsoft-azure-openai-assistant-for-baristas/3932846/">Link</a></li>
+    <li id="S8">[S8] Reuters (W. Cunningham), "Starbucks scraps AI inventory tool across North America," May 21, 2026. <a href="https://streetinsider.com/Reuters/Exclusive-Starbucks+scraps+AI+inventory+tool+across+North+America/26534698.html">Link</a></li>
+    <li id="S9">[S9] Restaurant Dive, Starbucks AI inventory counting rollout, Sept 2025. <a href="https://www.restaurantdive.com/news/starbucks-inventory-counting-ai-out-of-stock/759137/">Link</a></li>
+    <li id="S10">[S10] Fortune, "Starbucks quietly retired AI inventory agent," May 28, 2026. <a href="https://fortune.com/2026/05/28/starbucks-quietly-retired-ai-inventory-agent-barista-complaints-hallucinations/">Link</a></li>
+    <li id="S11">[S11] CIO Dive, coverage of Starbucks Q4 FY2019 earnings call on Deep Brew, 2019. <a href="https://www.ciodive.com/news/starbucks-ai-project-is-turning-past-investments-into-data-insights/566362/">Link</a></li>
+    <li id="S12">[S12] Microsoft, "Starbucks turns to technology to brew up a more personal connection with its customers," 2019. <a href="https://news.microsoft.com/source/features/digital-transformation/starbucks-turns-to-technology-to-brew-up-a-more-personal-connection-with-its-customers/">Link</a></li>
+    <li id="S13">[S13] Reuters, Starbucks accelerates new staffing model to all company-owned North American stores, June 2025 (via Yahoo Finance and NACS: 700 initial pilot stores; ~75% of peak café orders in 4 min or less). <a href="https://finance.yahoo.com/news/starbucks-accelerates-staffing-model-north-213236208.html">Link</a> · <a href="https://www.convenience.org/stay-current/news/2025/june/13/6-starbucks-speeds-up-new-staffing-model_hr">NACS</a></li>
+    <li id="S14">[S14] Entrepreneur, citing CNBC, Green Apron pilot in 1,500 stores, July 29, 2025. <a href="https://www.entrepreneur.com/business-news/starbucks-tk/495179">Link</a></li>
+    <li id="S15">[S15] Starbucks, "Results after a year of Green Apron Service," Aug 11, 2026. <a href="https://about.starbucks.com/?p=289165">Link</a></li>
+    <li id="S16">[S16] Customer Experience Dive, coverage of Q3 FY2026 earnings call, July 2026 (4-minute café and drive-thru, 12-minute mobile targets met). <a href="https://customerexperiencedive.com/news/starbucks-experience-refinements-turning-engagement-into-rituals/826614">Link</a></li>
+    <li id="S22">[S22] Benzinga, coverage of Q3 FY2025 earnings call: COO Mike Grams on mobile at 30% of business, July 2025. <a href="https://benzinga.com/z/47115077">Link</a></li>
+    <li id="S23">[S23] Nation's Restaurant News, "Starbucks shutters Odyssey," Mar 18, 2024. <a href="https://www.nrn.com/quick-service/starbucks-shutters-odyssey-its-nft-backed-metaverse-program">Link</a></li>
+    <li id="S24">[S24] Reuters via MarketScreener, May 2026 (Automated Counting tested before Niccol). <a href="https://www.marketscreener.com/news/starbucks-scraps-ai-inventory-tool-across-north-america-ce7f5aded18ffe2d">Link</a></li>
+    <li id="S25">[S25] Zacks via Finviz, "Starbucks Ramps Up Test-and-Scale Strategy," 2025 (tests of a new order-sequencing algorithm; café waits down ~2 min in pilots). <a href="https://finviz.com/news/100302/starbucks-ramps-up-test-and-scale-strategy-can-it-fuel-a-turnaround">Link</a></li>
+    <li id="S27">[S27] eMarketer, "Starbucks debuts AI-powered barista assistant," June 2025 (shown to 14,000 managers). <a href="https://www.emarketer.com/content/starbucks-debuts-ai-powered-barista-assistant-cut-wait-times">Link</a></li>
+    <li id="S28">[S28] PYMNTS, "Starbucks Scraps AI Inventory Tool After Counting Errors," May 21, 2026 (Sept 3 blog post deleted). <a href="https://www.pymnts.com/?p=3758888">Link</a></li>
+    <li id="S29">[S29] The Next Web, "Starbucks' AI tool didn't die in a pilot. It died in 11,300 stores," July 28, 2026 (99% accuracy in controlled tests; Starbucks told NomadGo on April 3). <a href="https://thenextweb.com/news/starbucks-ai-inventory-tool-nomadgo-automated-counting-failure">Link</a></li>
+  </ol>
+  <footer>ISM 6346 · USF Muma College of Business · Group 8. Facts are cited; dependencies marked "Team inference" are the group's analysis. Next: <a href="raci.html">who decides at each gate</a>.</footer>
+</main>
+</body>
+</html>
